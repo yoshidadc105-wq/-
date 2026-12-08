@@ -5,7 +5,8 @@ async function loadCurrentUser() {
   try {
     const res = await fetch('/api/auth/me');
     if (!res.ok) {
-      window.location.href = '/login.html';
+      const returnTo = encodeURIComponent(location.pathname + location.search);
+      window.location.href = '/login.html?returnTo=' + returnTo;
       return null;
     }
     const user = await res.json();
@@ -24,7 +25,8 @@ async function loadCurrentUser() {
 
     return user;
   } catch {
-    window.location.href = '/login.html';
+    const returnTo = encodeURIComponent(location.pathname + location.search);
+    window.location.href = '/login.html?returnTo=' + returnTo;
     return null;
   }
 }

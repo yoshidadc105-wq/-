@@ -58,7 +58,9 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     const data = await res.json();
 
     if (res.ok) {
-      window.location.href = '/';
+      const params = new URLSearchParams(location.search);
+      const returnTo = params.get('returnTo');
+      window.location.href = returnTo ? decodeURIComponent(returnTo) : '/';
     } else {
       alert.textContent = data.error || 'ログインに失敗しました';
       alert.classList.remove('hidden');
