@@ -3506,12 +3506,12 @@ function showDetail(dateStr, records, cell) {
     if (r.entryType === 'peer_eval') {
       txt = (MEDAL[r.pointType]||'⭐') + ' ' + (r.fromStaff||'') + 'から評価　' + (r.reason||'');
     } else {
-      txt = r.action;
+      txt = r.action || '';
       if (r.countValue) txt += '　' + r.countValue + countUnit(r.action);
       if (r.patientNo) txt += '　患者番号：' + r.patientNo;
       if (r.itemName) txt += '　' + r.itemName;
     }
-    html += '<div class="cal-detail-item">' + txt.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>';
+    html += '<div class="cal-detail-item">' + (txt||'').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>';
   });
   html += '</div>';
   det.innerHTML = html;
