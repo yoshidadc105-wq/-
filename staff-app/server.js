@@ -1436,7 +1436,7 @@ app.get('/dashboard', async (req, res) => {
       </tr>`;
   }).join('');
 
-  const detailRows = allRecords.slice(0, 300).map(r => {
+  const detailRows = records.slice(0, 500).map(r => {
     const countPart = r.countValue ? `　${r.countValue}${countUnit(r.action)}` : '';
     const actionLabel = r.action ? `<span class="badge badge-gray">${esc(r.action)}${countPart}${r.itemName ? `（${esc(r.itemName)}）` : ''}${r.otherText ? `（${esc(r.otherText)}）` : ''}</span>` : '-';
     const entryBadge = r.entryType === 'behavior' ? '<span class="badge badge-blue" style="margin-right:4px">行動</span>' : '';
@@ -1701,7 +1701,7 @@ td{padding:11px 14px;vertical-align:middle}
     </select>
     <button onclick="filterHistory()" class="btn-primary">絞り込む</button>
     <button onclick="clearHistory()" class="btn-reset">クリア</button>
-    <span id="hCount" style="font-size:12px;color:#64748b">${allRecords.length}件</span>
+    <span id="hCount" style="font-size:12px;color:#64748b">${records.length}件${records.length > 500 ? '（上位500件表示）' : ''}</span>
   </div>
   <div class="table-card">
     <div class="table-scroll">
