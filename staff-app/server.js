@@ -1447,7 +1447,7 @@ app.get('/dashboard', async (req, res) => {
       </tr>`;
   }).join('');
 
-  const detailRows = allRecords.slice(0, 300).map(r => {
+  const detailRows = records.slice(0, 500).map(r => {
     const countPart = r.countValue ? `　${r.countValue}${countUnit(r.action)}` : '';
     const actionLabel = r.action ? `<span class="badge badge-gray">${esc(r.action)}${countPart}${r.itemName ? `（${esc(r.itemName)}）` : ''}${r.otherText ? `（${esc(r.otherText)}）` : ''}</span>` : '-';
     const entryBadge = r.entryType === 'behavior' ? '<span class="badge badge-blue" style="margin-right:4px">行動</span>' : '';
@@ -1712,7 +1712,7 @@ td{padding:11px 14px;vertical-align:middle}
     </select>
     <button onclick="filterHistory()" class="btn-primary">絞り込む</button>
     <button onclick="clearHistory()" class="btn-reset">クリア</button>
-    <span id="hCount" style="font-size:12px;color:#64748b">${allRecords.length}件</span>
+    <span id="hCount" style="font-size:12px;color:#64748b">${records.length}件${records.length > 500 ? '（上位500件表示）' : ''}</span>
   </div>
   <div class="table-card">
     <div class="table-scroll">
@@ -3296,6 +3296,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#071020;color:#e2e8f0;font
 .cal-day{min-height:52px;border-radius:8px;padding:4px;margin:2px;transition:background .15s}
 .cal-day.has-record{cursor:pointer}
 .cal-day.has-record:hover{background:rgba(42,171,150,.15)}
+.cal-day.selected{background:rgba(42,171,150,.3);outline:2px solid #2aab96}
 .cal-day.today{background:rgba(42,171,150,.15);outline:2px solid #2aab96}
 .cal-day.other-month{opacity:.2;pointer-events:none}
 .cal-day-num{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:2px}
@@ -3484,13 +3485,15 @@ function renderCal() {
         cnt.textContent = String(records.length) + '件';
         cell.appendChild(cnt);
       }
-      cell.onclick = () => showDetail(dateStr, records);
+      cell.onclick = () => showDetail(dateStr, records, cell);
     }
     grid.appendChild(cell);
   }
 }
 
-function showDetail(dateStr, records) {
+function showDetail(dateStr, records, cell) {
+  document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+  if (cell) cell.classList.add('selected');
   const det = document.getElementById('calDetail');
   const [y,m,d] = dateStr.split('-');
   const dow = WEEKDAYS[new Date(+y,+m-1,+d).getDay()];
@@ -3510,6 +3513,7 @@ function showDetail(dateStr, records) {
   });
   html += '</div>';
   det.innerHTML = html;
+  det.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
 renderCal();
