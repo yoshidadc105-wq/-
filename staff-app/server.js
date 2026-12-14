@@ -3435,7 +3435,9 @@ body{font-family:'Noto Sans JP',sans-serif;background:#071020;color:#e2e8f0;font
 })();
 
 const BY_DATE = ${JSON.stringify(byDate)};
+const COUNT_UNIT_CAL = ${JSON.stringify(COUNT_UNIT)};
 const WEEKDAYS = ['日','月','火','水','木','金','土'];
+function countUnit(action) { return COUNT_UNIT_CAL[action] || '本'; }
 let calYear, calMonth;
 
 const _jst = new Date(Date.now() + 9*60*60*1000);
