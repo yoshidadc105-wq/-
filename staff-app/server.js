@@ -3286,6 +3286,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#071020;color:#e2e8f0;font
 .cal-day{min-height:52px;border-radius:8px;padding:4px;margin:2px;transition:background .15s}
 .cal-day.has-record{cursor:pointer}
 .cal-day.has-record:hover{background:rgba(42,171,150,.15)}
+.cal-day.selected{background:rgba(42,171,150,.3);outline:2px solid #2aab96}
 .cal-day.today{background:rgba(42,171,150,.15);outline:2px solid #2aab96}
 .cal-day.other-month{opacity:.2;pointer-events:none}
 .cal-day-num{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:2px}
@@ -3474,13 +3475,15 @@ function renderCal() {
         cnt.textContent = String(records.length) + '件';
         cell.appendChild(cnt);
       }
-      cell.onclick = () => showDetail(dateStr, records);
+      cell.onclick = () => showDetail(dateStr, records, cell);
     }
     grid.appendChild(cell);
   }
 }
 
-function showDetail(dateStr, records) {
+function showDetail(dateStr, records, cell) {
+  document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+  if (cell) cell.classList.add('selected');
   const det = document.getElementById('calDetail');
   const [y,m,d] = dateStr.split('-');
   const dow = WEEKDAYS[new Date(+y,+m-1,+d).getDay()];
@@ -3500,6 +3503,7 @@ function showDetail(dateStr, records) {
   });
   html += '</div>';
   det.innerHTML = html;
+  det.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
 renderCal();
