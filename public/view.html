@@ -112,9 +112,16 @@ async function init(){
 
 function renderStepDesc(desc){
   if(!desc)return'';
-  if(/<[a-zA-Z]/.test(desc))return`<div class="step-desc">${desc}</div>`;
+  if(/<[a-zA-Z]/.test(desc)){
+    // HTMLコンテンツ：<a>タグのないURLをリンク化
+    const linked=desc.replace(/(?<!href=["'])(?<!">)(https?:\/\/[^\s<>"]+)/g,
+      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    return`<div class="step-desc">${linked}</div>`;
+  }
   const e=desc.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  return`<div class="step-desc">${e}</div>`;
+  const linked=e.replace(/(https?:\/\/[^\s<>"]+)/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--primary);word-break:break-all">$1</a>');
+  return`<div class="step-desc">${linked}</div>`;
 }
 
 function renderStepMedia(image,imageType,videoAnnotations,images,imageLayout){
